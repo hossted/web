@@ -47,7 +47,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Install administration tools, procps for top, pv progress viewer
 # Install certbot
 RUN apt update
-RUN apt install -y curl
+RUN apt install -y curl lsb-release
 RUN curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
 RUN dpkg -i /tmp/debsuryorg-archive-keyring.deb
 RUN echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/php.list
