@@ -46,11 +46,14 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Install system tools (postfix included in mailutils)
 # Install administration tools, procps for top, pv progress viewer
 # Install certbot
+RUN curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+RUN dpkg -i /tmp/debsuryorg-archive-keyring.deb
+RUN echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/php.list
 
 RUN apt-get clean && apt-get update && apt-get install -y \
     apt-utils \
-    apache2 php8.5 libapache2-mod-php php-mysql php8.5-mbstring \
-	php-curl php-gd php-xml php-zip php8.5-bcmath \
+    apache2 php8.6 libapache2-mod-php php-mysql php8.6-mbstring \
+	php-curl php-gd php-xml php-zip php8.6-bcmath \
     mailutils \
     vim mysql-client net-tools telnet sudo procps ssh inetutils-ping tree pv curl wget \
     git unzip rsyslog php-memcached php-redis
@@ -58,7 +61,7 @@ RUN apt-get clean && apt-get update && apt-get install -y \
 # COPY FILES  #####################################################
 
 # add custom PHP ini
- COPY php.ini /etc/php/8.5/apache2/php.ini
+ COPY php.ini /etc/php/8.6/apache2/php.ini
 
 # add custom apache conf (htaccess)
 COPY apache2.conf /etc/apache2/apache2.conf
